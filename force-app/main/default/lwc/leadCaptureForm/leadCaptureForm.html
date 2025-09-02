@@ -1,0 +1,26 @@
+<template>
+    <lightning-card title="Contact Us" icon-name="standard:lead">
+        <div class="slds-p-around_medium">
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Submitting..." size="medium"></lightning-spinner>
+            </template>
+
+            <div class="form-container">
+                <lightning-input label="First Name" name="FirstName" class="slds-m-bottom_small" required></lightning-input>
+                <lightning-input label="Last Name" name="LastName" class="slds-m-bottom_small" required></lightning-input>
+                <lightning-input type="email" label="Email" name="Email" class="slds-m-bottom_small" required></lightning-input>
+                <lightning-input label="Company" name="Company" class="slds-m-bottom_small" required></lightning-input>
+            </div>
+            
+            <div class="slds-m-top_medium">
+                <lightning-button variant="brand" label="Submit" onclick={handleSubmit}></lightning-button>
+            </div>
+
+            <template if:true={message}>
+                <div class={messageClass} role="alert">
+                    {message}
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>
